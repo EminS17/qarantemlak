@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import Icon from '../components/Icon';
+import EditorialPhoto from '../components/EditorialPhoto';
 
 const heroImages = [
   'https://images.unsplash.com/photo-1748063578185-3d68121b11ff?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=2000',
@@ -12,16 +13,17 @@ const featureImage = 'https://images.unsplash.com/photo-1706164971309-fb4785fe6c
 
 export default function Home() {
   const [activeImage, setActiveImage] = useState(0);
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (paused) return undefined;
 
     const timer = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % heroImages.length);
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   return (
     <>
@@ -37,35 +39,45 @@ export default function Home() {
         </div>
         <div className="hero-overlay" />
         <div className="container position-relative">
-          <div className="row min-vh-100 align-items-center">
-            <div className="col-lg-8 col-xl-7 hero-content">
-              <div className="hero-glass">
-                <span className="overline">Qarant Əmlak • Bakı</span>
-                <h1>Əmlak qərarınızın <em>etibarlı ünvanı.</em></h1>
-                <p>Daşınmaz əmlakla bağlı hər addımda sizə aydınlıq, güvən və peşəkar müşayiət təqdim edirik.</p>
-                <div className="d-flex flex-wrap gap-3 mt-4">
-                  <Link className="btn btn-brand" to="/elaqe">Bizimlə əlaqə <Icon name="arrow" size={18} /></Link>
-                  <Link className="btn btn-glass" to="/haqqimizda">Bizi daha yaxından tanıyın</Link>
-                </div>
-                <div className="slide-progress" aria-label={`${activeImage + 1}-ci fon şəkli`}>
-                  {heroImages.map((image, index) => <span className={activeImage === index ? 'active' : ''} key={image} />)}
-                </div>
+          <div className="hero-row">
+            <div className="hero-content">
+              <span className="hero-location"><span aria-hidden="true" />Bakı, Azərbaycan</span>
+              <h1>Əmlakda etibarlı <em>tərəfdaşınız.</em></h1>
+              <p>Daşınmaz əmlakla bağlı hər addımda peşəkar dəstək.</p>
+              <div className="hero-actions d-flex flex-wrap">
+                <Link className="btn btn-brand" to="/elaqe">Bizimlə əlaqə <Icon name="arrow" size={18} /></Link>
+                <Link className="btn btn-glass" to="/haqqimizda">Haqqımızda</Link>
               </div>
             </div>
           </div>
-          <div className="hero-trust d-none d-md-flex">
+          <div className="slide-progress">
+            <span className="slide-count" aria-label={`${activeImage + 1}-ci fon şəkli`}>
+              {String(activeImage + 1).padStart(2, '0')} <span>/</span> {String(heroImages.length).padStart(2, '0')}
+            </span>
+            <button type="button" className="slide-toggle" aria-label={paused ? 'Fon şəkillərini oynat' : 'Fon şəkillərini dayandır'} onClick={() => setPaused(!paused)}>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                {paused ? <path d="M5 3 13 8l-8 5z" fill="currentColor" /> : <path d="M6 3v10m4-10v10" stroke="currentColor" strokeWidth="2" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div className="trust-band">
+        <div className="container">
+          <div className="hero-trust">
             <div><Icon name="shield" /><span><strong>Şəffaf xidmət</strong><small>Hər mərhələdə məlumat</small></span></div>
             <div><Icon name="users" /><span><strong>Fərdi yanaşma</strong><small>Sizə uyğun həllər</small></span></div>
             <div><Icon name="document" /><span><strong>Peşəkar dəstək</strong><small>Təhlükəsiz proses</small></span></div>
           </div>
         </div>
-      </section>
+      </div>
 
       <section className="section-space bg-soft">
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-lg-6">
-              <div className="feature-photo"><img src={featureImage} alt="Müasir fərdi yaşayış evi" /><span>Etibar • Peşəkarlıq • Nəticə</span></div>
+              <div className="feature-photo"><EditorialPhoto src={featureImage} alt="Müasir fərdi yaşayış evi" /><span className="feature-caption">Etibar • Peşəkarlıq • Nəticə</span></div>
             </div>
             <div className="col-lg-6 ps-lg-5">
               <span className="section-kicker">Qarant Əmlak haqqında</span>

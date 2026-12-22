@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import Icon from './Icon';
+import logo from '../../assets/qarant-logo.png';
+import headerLogo from '../../assets/qarant-logo-wide.png';
 
 function Logo({ light = false }) {
   return (
     <Link className={`brand ${light ? 'brand-light' : ''}`} to="/" aria-label="Qarant Əmlak ana səhifə">
-      <span className="brand-mark"><Icon name="home" size={23} /></span>
-      <span><strong>QARANT</strong><small>ƏMLAK</small></span>
+      {light ? <img src={logo} width="430" height="310" alt="" /> : <img src={headerLogo} width="692" height="246" alt="" />}
     </Link>
   );
 }
@@ -20,22 +21,69 @@ export default function Layout() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+
+    let observer;
+    const frame = window.requestAnimationFrame(() => {
+      const elements = document.querySelectorAll([
+        '.section-kicker',
+        '.section-title',
+        '.section-lead',
+        '.text-muted-custom',
+        '.text-action',
+        '.feature-photo',
+        '.portrait-photo',
+        '.value-card',
+        '.service-detail',
+        '.contact-list > *',
+        '.social-panel',
+        '.cta-panel',
+        '.mini-cta .container',
+      ].join(','));
+
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+
+      elements.forEach((element, index) => {
+        if (element.getBoundingClientRect().top < window.innerHeight) return;
+        element.classList.add('reveal-ready');
+        element.style.setProperty('--reveal-delay', `${(index % 3) * 70}ms`);
+        observer.observe(element);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
+  }, [location.pathname]);
+
   return (
     <div className="site">
       <header className="main-header">
         <div className="container">
           <nav className="navbar navbar-expand-lg px-0">
             <Logo />
-            <button className="navbar-toggler shadow-none" type="button" aria-label="Menyunu aç" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <button className="navbar-toggler shadow-none" type="button" aria-label={open ? 'Menyunu bağla' : 'Menyunu aç'} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
               <Icon name={open ? 'x' : 'menu'} />
             </button>
-            <div className={`navbar-collapse ${open ? 'show' : ''}`}>
+            <div id="main-navigation" className={`navbar-collapse ${open ? 'show' : ''}`} onKeyDown={(event) => {
+              if (event.key !== 'Escape' || !open) return;
+              setOpen(false);
+              event.currentTarget.previousElementSibling?.focus();
+            }}>
               <div className="navbar-nav ms-auto align-items-lg-center">
                 <NavLink className="nav-link" to="/">Ana səhifə</NavLink>
                 <NavLink className="nav-link" to="/haqqimizda">Haqqımızda</NavLink>
                 <NavLink className="nav-link" to="/xidmetler">Xidmətlər</NavLink>
                 <NavLink className="nav-link" to="/elaqe">Əlaqə</NavLink>
-                <a className="nav-phone" href="tel:+994993044430"><Icon name="phone" size={17} /> +994 99 304 44 30</a>
+                <a className="nav-phone" href="tel:+994505555555"><Icon name="phone" size={17} /> +994 50 555 55 55</a>
               </div>
             </div>
           </nav>
@@ -45,7 +93,6 @@ export default function Layout() {
       <main><Outlet /></main>
 
       <footer className="main-footer">
-        <div className="footer-image" />
         <div className="container position-relative">
           <div className="row g-5 footer-content">
             <div className="col-lg-5"><Logo light /><p className="footer-intro">Daşınmaz əmlak qərarlarınızda şəffaf, peşəkar və etibarlı tərəfdaş.</p></div>
@@ -62,7 +109,7 @@ export default function Layout() {
               <div className="social-row">
                 <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
                 <a href="https://wa.me/994505555555" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
-                <a href="https://tiktok.com/@qarant_emlak?_r=1&_t=ZS-9CPhwDVzdTA" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
+                <a href="https://tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
               </div>
             </div>
           </div>
