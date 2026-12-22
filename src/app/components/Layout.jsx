@@ -62,7 +62,7 @@ export default function Layout() {
               <div className="social-row">
                 <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
                 <a href="https://wa.me/994505555555" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
-                <a href="https://tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
+                <a href="https://tiktok.com/@qarant_emlak?_r=1&_t=ZS-9CPhwDVzdTA" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
               </div>
             </div>
           </div>
