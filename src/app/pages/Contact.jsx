@@ -5,7 +5,7 @@ const image = 'https://images.unsplash.com/photo-1707189856923-46dd41ea2bdc?crop
 
 const socials = [
   ['instagram', 'Instagram', '@qarantemlak', 'https://www.instagram.com/qarantemlak/'],
-  ['whatsapp', 'WhatsApp', '+994 50 555 55 55', 'https://wa.me/994993044430'],
+  ['whatsapp', 'WhatsApp', '+994 99 304 44 30', 'https://wa.me/994993044430'],
   ['tiktok', 'TikTok', '@qarantemlak', 'https://www.tiktok.com/@qarant_emlak'],
 ];
 

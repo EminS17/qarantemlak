@@ -83,7 +83,7 @@ export default function Layout() {
                 <NavLink className="nav-link" to="/haqqimizda">Haqqımızda</NavLink>
                 <NavLink className="nav-link" to="/xidmetler">Xidmətlər</NavLink>
                 <NavLink className="nav-link" to="/elaqe">Əlaqə</NavLink>
-                <a className="nav-phone" href="tel:+994505555555"><Icon name="phone" size={17} /> +994 50 555 55 55</a>
+                <a className="nav-phone" href="tel:+994 99 304 44 30"><Icon name="phone" size={17} /> +994 99 304 44 30</a>
               </div>
             </div>
           </nav>
@@ -102,7 +102,7 @@ export default function Layout() {
             </div>
             <div className="col-6 col-lg-2">
               <h3>Əlaqə</h3>
-              <a href="tel:+994505555555">Telefon</a><a href="https://wa.me/994505555555">WhatsApp</a><Link to="/elaqe">Ünvan</Link>
+              <a href="tel:+994 99 304 44 30">Telefon</a><a href="https://wa.me/994993044430" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a><Link to="/elaqe">Ünvan</Link>
             </div>
             <div className="col-lg-3">
               <h3>Sosial şəbəkələr</h3>
