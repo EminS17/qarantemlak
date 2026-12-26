@@ -21,7 +21,7 @@ export default function Contact() {
               <h2 className="section-title">Sizə uyğun vaxtda <em>yanınızdayıq.</em></h2>
               <p className="text-muted-custom mb-5">Əmlakla bağlı sualınız üçün bizə zəng edə, e-poçt göndərə və ya sosial şəbəkələrdən yaza bilərsiniz.</p>
               <div className="contact-list">
-                <a href="tel:+994505555555"><span><Icon name="phone" /></span><div><small>Telefon</small><strong>+994 50 555 55 55</strong></div></a>
+                <a href="tel:+994 99 304 44 30"><span><Icon name="phone" /></span><div><small>Telefon</small><strong>+994 99 304 44 30</strong></div></a>
                 <a href="mailto:info@qarantemlak.az"><span><Icon name="mail" /></span><div><small>E-poçt</small><strong>info@qarantemlak.az</strong></div></a>
                 <div><span><Icon name="map" /></span><div><small>Ünvan</small><strong>Bakı şəhəri, Azərbaycan</strong></div></div>
                 <div><span><Icon name="clock" /></span><div><small>İş saatları</small><strong>B.e. – Şənbə, 09:00–19:00</strong></div></div>
