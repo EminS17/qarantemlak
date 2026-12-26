@@ -4,9 +4,9 @@ import PageHero from '../components/PageHero';
 const image = 'https://images.unsplash.com/photo-1707189856923-46dd41ea2bdc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=87&w=2000';
 
 const socials = [
-  ['instagram', 'Instagram', '@qarantemlak', 'https://instagram.com/'],
-  ['whatsapp', 'WhatsApp', '+994 50 555 55 55', 'https://wa.me/994505555555'],
-  ['tiktok', 'TikTok', '@qarantemlak', 'https://tiktok.com/'],
+  ['instagram', 'Instagram', '@qarantemlak', 'https://www.instagram.com/qarantemlak/'],
+  ['whatsapp', 'WhatsApp', '+994 50 555 55 55', 'https://wa.me/994993044430'],
+  ['tiktok', 'TikTok', '@qarantemlak', 'https://www.tiktok.com/@qarant_emlak'],
 ];
 
 export default function Contact() {

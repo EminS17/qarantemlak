@@ -107,9 +107,9 @@ export default function Layout() {
             <div className="col-lg-3">
               <h3>Sosial şəbəkələr</h3>
               <div className="social-row">
-                <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
-                <a href="https://wa.me/994505555555" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
-                <a href="https://tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
+                <a href="https://www.instagram.com/qarantemlak/" target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" /></a>
+                <a href="https://wa.me/994993044430" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+                <a href="https://www.tiktok.com/@qarant_emlak" target="_blank" rel="noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
               </div>
             </div>
           </div>
